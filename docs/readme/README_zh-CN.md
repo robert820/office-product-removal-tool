@@ -1,130 +1,103 @@
 <div align="center">
 
-<a href="https://blog.dei3c.com" target="_blank" rel="noopener noreferrer">
-  <img src="https://github.com/user-attachments/assets/2830eb70-512c-4ddb-87ec-5213a6e465b1" alt="得翼科技 | Office Product Removal Tool" height="70" />
+<a href="https://blog.dei3c.com/" target="_blank" rel="noopener noreferrer">
+  <img src="https://github.com/user-attachments/assets/2830eb70-512c-4ddb-87ec-5213a6e465b1" alt="得翼科技 | Microsoft Office 产品移除工具" width="300" />
 </a>
 
-<br /><br />
+<h1>Microsoft Office 产品移除工具</h1>
 
-[繁体中文](../../README.md) · **简体中文** · [English](README_en.md)
+<p>安全盘点与一键移除 Microsoft 365、Office 2024／2021／2019／2016、Project 与 Visio 的 PowerShell 交互式工具</p>
 
-# Office 产品清单与卸载准备工具
+<p>
+  <a href="../../README.md">繁體中文</a> ·
+  <strong>简体中文</strong> ·
+  <a href="README_en.md">English</a>
+</p>
 
-### 唯读盘点 Microsoft 365／Office、Project、Visio
-
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-blue?style=flat-square)](https://github.com/robert820/office-product-removal-tool)
-[![License](https://img.shields.io/badge/License-Freeware-informational?style=flat-square)](../../LICENSE)
-[![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=flat-square)](#-目前状态)
+<p>
+  <a href="https://github.com/robert820/office-product-removal-tool/releases/latest"><img src="https://img.shields.io/github/v/release/robert820/office-product-removal-tool?style=flat-square&label=Release" alt="Release" /></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%2B-0078D4?style=flat-square" alt="Platform" />
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-Freeware-4C1?style=flat-square" alt="License" /></a>
+</p>
 
 </div>
 
----
+> [!NOTE]
+> 本软件为免费专有软件（Freeware），授权条款请见 [LICENSE](../../LICENSE)。仅调用 Microsoft 官方移除接口与数字签名验证后的 `GetHelpCmd.exe`，绝不修改未授权的系统文件。
 
-## 📖 软件简介
+## 主要功能
 
-想整理电脑安装了哪些 Microsoft 365、Office、Project 或 Visio？**「Office Product Removal Tool」** 提供 Windows 桌面与命令行的唯读产品盘点，扫描 Click-to-Run 设置及 32／64 比特卸载登录信息。
+- **支持移除 Office 2024**：补齐微软桌面版“获取帮助”（Get Help）目前尚未支持移除 Office 2024 的缺口，直接通过 Microsoft 官方 `GetHelpCmd.exe` 完成深度清理。
+- **单一产品静默移除／四阶段“全部移除”双保险**：
+  - 单一产品移除：直接调用原生 `OfficeClickToRun.exe`（`version.16=16.0 DisplayLevel=False forceappshutdown=True`）或 `msiexec.exe`，精准移除指定产品（例如仅移除 Visio 而保留 Office 2024）。
+  - `[A]` 全部移除四阶段双保险：**Stage 1** Store Appx 移除 → **Stage 2** 原生 C2R／MSI 逐项移除（零下载，归零即结束）→ **Stage 3** 微软官方数字签名 ODT `<Remove All="TRUE" /><RemoveMSI />` 备援 → **Stage 4** `GetHelpCmd.exe` 残留收尾。
+- **100% 纯 7-bit ASCII 纯文本 PowerShell 脚本**：全文件无任何非 ASCII 字符，免除编码／BOM 乱码问题，可直接检视源代码。
+- **自动关闭 Office 避免退出码 06**：移除前自动关闭 Word、Excel、PowerPoint、Outlook、OneNote（含 `ONENOTEM`、`MSOSYNC`）等后台进程，大幅降低遇到微软退出码 `06` 的概率。
+- **实时下载官方最新版，避开 90 天有效期**：每次执行 `[A]` 完整移除时实时从 Microsoft 官方下载地址获取最新版 `GetHelpCmd.exe` 并验证数字签名，免去手动更新与 90 天过期困扰。
+- **安全与透明**：支持 `-ScanOnly`（只读盘点）与 `-DryRun`（预览命令不执行），所有移除操作均需明确确认且绝不自动重启。
 
-请留意：目前版本只负责盘点，**尚未实作卸载**；`--remove` 与 `--apply` 会回报错误并拒绝操作。
+## 下载与验证
 
----
+在管理员 PowerShell 中执行以下一行命令即可启动：
 
-## 📌 目前状态
+```powershell
+irm https://raw.githubusercontent.com/robert820/office-product-removal-tool/main/OfficeRemovalTool.ps1 | iex
+```
 
-> 开发中（0.1.0）。目前**只有唯读盘点**；卸载尚未实作，也尚未发布可下载的运行档。
+或手动下载文件后执行：
 
----
-
-## ✨ 功能介绍
-
-### 1. 🔎 Click-to-Run 产品信息
-- 读取 Office Click-to-Run 设置中可取得的产品识别、版本与平台字段，作为盘点线索。
-
-### 2. 🧾 32／64 比特卸载登录扫描
-- 整理 Windows 登录中注册的 Office、Project 与 Visio 卸载项目。
-
-### 3. 🪟 图形接口与命令行
-- 桌面 GUI 查看结果；CLI 支持 `--scan`、`--json`、`--help`；接口语言会依 Windows 显示语言缺省为繁体中文或英文，可手动切换。
-
-### 4. 🛡️ 扫描期间保持唯读
-- 只读取产品登录信息，不启动移除进程、不关闭 Office，也不调用登录中任意的 UninstallString。
-
----
-
-## 💻 支持范围与限制
-
-| 项目 | 目前状态 | 说明 |
-| :--- | :--- | :--- |
-| Click-to-Run Office | 唯读盘点已实作 | 不代表每个产品都可独立卸载 |
-| MSI Office／Project／Visio | 唯读登录扫描已实作 | 尚未运行移除 |
-| Microsoft Store／Appx | 尚未实作 | 目前不盘点、不移除 Store／Appx 套件 |
-| 产品卸载 | 尚未实作 | `--remove`、`--apply` 目前会回报错误并拒绝操作 |
-| Windows 版本 | 目标 Windows 10／11 | 没有 Windows 7 支持宣称；建置成功不等于 OS 兼容性已验证 |
-
----
-
-## 🚀 使用流程
-
-1. 打开图形接口，或在命令行使用 `--help` 查看操作方式。
-2. 运行唯读扫描（CLI：`--scan`），查看从 Click-to-Run 设置与卸载登录列出的产品。
-3. 需要机器可读结果时使用 `--json`；请将结果视为登录盘点信息，而非完整的授权或安装状态判定。
-4. 本程序不会卸载任何 Office 产品；如需移除，请依 Microsoft 官方支持流程另行处理。
-
----
-
-## 📦 下载与使用说明
-
-目前尚未发布可下载的运行档；发布后将提供于本项目的 [Releases 页面](https://github.com/robert820/office-product-removal-tool/releases)。
-
----
-
-## 🖥️ 系统与环境需求
-
-- **操作系统**：Windows 10 / 11
-- **运行权限**：唯读扫描无需修改系统
-- **运行环境**：原生 Rust 运行档，无须额外安装 .NET 或 VC++ 可转发套件
-
----
-
-## ❓ 常见问题 (FAQ)
+| 文件名 | 适用架构 | 说明 |
+| --- | --- | --- |
+| [`OfficeRemovalTool.ps1`](https://github.com/robert820/office-product-removal-tool/releases/latest/download/OfficeRemovalTool.ps1) | Windows 10 / 11 (x64 / x86) | PowerShell 交互式移除脚本（100% 纯 7-bit ASCII） |
 
 <details>
-<summary><b>这个工具目前可以帮我移除 Office、Project 或 Visio 吗？</b></summary>
+<summary>文件哈希验证（SHA-256）与 certutil 命令</summary>
 
-目前不行。现阶段只有唯读盘点；移除功能尚未实作，相关参数会拒绝运行。
+- `OfficeRemovalTool.ps1` SHA-256：`f2b4f1afdc192854157e2e7c3775f08924876425eec2b7e65777db9b69a3bf95`
+
+```powershell
+certutil -hashfile OfficeRemovalTool.ps1 SHA256
+```
+
+</details>
+
+## 快速上手
+
+1. 以**管理员身份**打开 Windows PowerShell（5.1+）。
+2. 粘贴执行：`irm https://raw.githubusercontent.com/robert820/office-product-removal-tool/main/OfficeRemovalTool.ps1 | iex`（若尚未提权，脚本会自动通过标准 UAC 请求管理员权限）。
+3. 查看扫描出的 Office 产品列表，输入编号 `[1-N]` 移除单一产品，或输入 `[A]` 进行完整深度移除。
+4. 若只想先盘点不移除，可先下载脚本后执行 `.\OfficeRemovalTool.ps1 -ScanOnly` 或 `.\OfficeRemovalTool.ps1 -DryRun`。
+
+| 操作系统 | 支持状态 | 说明 |
+| --- | --- | --- |
+| Windows 11 (64-bit) | 已验证（L2 归零） | 已于 Windows 11 VM 实测安装并完整移除 Office 2024（`ProPlus2024Volume`）与 Visio 2024（`VisioPro2024Volume`）至 0 项残留 |
+| Windows 10 (64-bit / 32-bit) | 已验证 | PowerShell 5.1+，支持 `-ScanOnly` 与 `-DryRun` 盘点验证 |
+
+## 常见问题（FAQ）
+
+<details>
+<summary>卸载遇到错误代码 30015-25，或安装残留错误 0-1011、30088-1015、30183-1011 怎么办？</summary>
+
+这些代码通常代表旧版 Office 的 Click-to-Run 服务、注册表或缓存文件未清理干净。请运行本工具并选择 `[A]` 完整深度移除，通过 Microsoft 官方 `GetHelpCmd.exe`（`OfficeScrubScenario`）彻底清除残留后再重启电脑即可。
 
 </details>
 
 <details>
-<summary><b>扫描找到多个产品，就代表可以逐一移除吗？</b></summary>
+<summary>执行 [A] 完整移除时出现“代码 06”怎么办？</summary>
 
-不代表。共用 Click-to-Run 安装可能包含多个产品识别，而 Microsoft Get Help 的 Office 移除流程是以 Office 版本范围操作，并非单一产品 ID 移除。
+代码 `06` 代表仍有 Office 相关程序或后台进程（例如 `WINWORD`、`EXCEL`、`ONENOTEM`、`MSOSYNC`）正在运行。请先保存工作并手动关闭所有 Office 窗口与托盘图标后，再重新运行一次即可。
 
 </details>
 
 <details>
-<summary><b>支持 Windows 7 吗？</b></summary>
+<summary>为什么不直接使用 Windows 内置的“获取帮助”（Get Help）？90 天有效期是什么？</summary>
 
-目前以 Windows 10／11 为目标，尚无 Windows 7 支持宣称或完整运行验证。
+Microsoft 官方的 `GetHelpCmd.exe` 每版约有 90 天使用有效期，过期后将无法运行；本工具每次运行都会实时从微软官方下载地址获取最新版并验证数字签名，完全避开过期问题。此外，微软桌面版“获取帮助”目前尚未支持移除 Office 2024，本工具可完整补齐此缺口。
 
 </details>
 
----
+## 技术支持与授权
 
-## 💬 问题反馈与支持
-
-- 🐛 **错误回报与功能建议**：欢迎至本项目的 [Issues 页面](https://github.com/robert820/office-product-removal-tool/issues) 提出。
-- 🌐 **得翼科技官方网站**：[https://blog.dei3c.com](https://blog.dei3c.com)
-- 📧 **技术支持与商务洽询**：请通过官方网站联系我们。
-
----
-
-## 📄 授权条款 (License)
-
-本软件采用专有免费软件授权（Proprietary Freeware），完整授权规范、使用条款与免责声明请参阅 [LICENSE](../../LICENSE) 文件。
-
-- 第三方组件：本软件使用 Slint（Royalty-Free License）与多个开源 Rust 套件，授权声明请见 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
-
-<a href="https://slint.dev"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-dark.png">
-  <img src="https://raw.githubusercontent.com/slint-ui/slint/master/logo/MadeWithSlint-logo-light.png" alt="Made with Slint" width="160">
-</picture></a>
+- 技术文章与操作教程：[得翼科技 DEI 3C Blog](https://blog.dei3c.com/)
+- 问题反馈与建议：[GitHub Issues](https://github.com/robert820/office-product-removal-tool/issues)
+- 授权条款：本软件为免费专有软件（Freeware），详见 [LICENSE](../../LICENSE) 与 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
