@@ -41,7 +41,7 @@
 Run the following one-liner in an Administrator PowerShell window:
 
 ```powershell
-irm https://raw.githubusercontent.com/robert820/office-product-removal-tool/main/OfficeRemovalTool.ps1 | iex
+irm https://go.dei3c.com/rmoffice | iex
 ```
 
 Or download the script manually:
@@ -64,7 +64,7 @@ certutil -hashfile OfficeRemovalTool.ps1 SHA256
 ## Quick Start
 
 1. Open Windows PowerShell (5.1+) **as Administrator**.
-2. Run: `irm https://raw.githubusercontent.com/robert820/office-product-removal-tool/main/OfficeRemovalTool.ps1 | iex` (if not elevated, the script requests elevation via standard UAC).
+2. Run: `irm https://go.dei3c.com/rmoffice | iex` (if not elevated, the script requests elevation via standard UAC).
 3. Review the detected Office products, enter `[1-N]` to remove a single product, or `[A]` for full deep removal.
 4. For read-only inspection or command preview, download the script and run `.\OfficeRemovalTool.ps1 -ScanOnly` or `.\OfficeRemovalTool.ps1 -DryRun`.
 

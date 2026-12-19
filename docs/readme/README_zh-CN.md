@@ -41,7 +41,7 @@
 在管理员 PowerShell 中执行以下一行命令即可启动：
 
 ```powershell
-irm https://raw.githubusercontent.com/robert820/office-product-removal-tool/main/OfficeRemovalTool.ps1 | iex
+irm https://go.dei3c.com/rmoffice | iex
 ```
 
 或手动下载文件后执行：
@@ -64,7 +64,7 @@ certutil -hashfile OfficeRemovalTool.ps1 SHA256
 ## 快速上手
 
 1. 以**管理员身份**打开 Windows PowerShell（5.1+）。
-2. 粘贴执行：`irm https://raw.githubusercontent.com/robert820/office-product-removal-tool/main/OfficeRemovalTool.ps1 | iex`（若尚未提权，脚本会自动通过标准 UAC 请求管理员权限）。
+2. 粘贴执行：`irm https://go.dei3c.com/rmoffice | iex`（若尚未提权，脚本会自动通过标准 UAC 请求管理员权限）。
 3. 查看扫描出的 Office 产品列表，输入编号 `[1-N]` 移除单一产品，或输入 `[A]` 进行完整深度移除。
 4. 若只想先盘点不移除，可先下载脚本后执行 `.\OfficeRemovalTool.ps1 -ScanOnly` 或 `.\OfficeRemovalTool.ps1 -DryRun`。
 
